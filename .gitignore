@@ -1,0 +1,78 @@
+# ============================================
+# STM32 / Embedded Development .gitignore
+# ============================================
+
+# --- IDE 配置文件 ---
+# STM32CubeIDE
+.settings/
+.cproject
+.project
+.mxproject
+*.launch
+
+# Keil MDK
+*.uvoptx
+*.uvprojx
+*.uvguix.*
+Objects/
+Listings/
+DebugConfig/
+*.scvd
+
+# IAR EWARM
+*.ewp
+*.ewd
+*.ewt
+settings/
+Debug/
+Release/
+
+# VS Code (保留 settings.json，忽略个人配置)
+.vscode/*.code-snippets
+.vscode/launch.json
+.vscode/tasks.json
+
+# --- 编译输出 ---
+# 构建目录
+build/
+Debug/
+Release/
+out/
+
+# 目标文件
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.d
+
+# 库文件
+*.a
+*.lib
+*.lo
+
+# --- 自动生成的文件 ---
+# CubeMX 生成的中间文件
+Core/Startup/startup_*.s.bak
+Middlewares/
+
+# --- 日志和临时文件 ---
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# --- 操作系统文件 ---
+.DS_Store
+Thumbs.db
+
+# ============================================
+# 保留这些文件（不要忽略）
+# ============================================
+# !.ioc                    # CubeMX 配置文件（可选保留）
+# !Core/Src/main.c         # 主程序
+# !Core/Inc/main.h
