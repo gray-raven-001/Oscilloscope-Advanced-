@@ -13,7 +13,11 @@ void Oscilloscope_Init()
 	OLED_Init();
 	AD_Init();
 }
-
+/**
+  * @brief  等待DMA传输完成后拷贝到显示缓冲区中，计算频率
+  * @param  无
+  * @retval 无
+  */
 void Oscilloscope_Relod()
 {
 	while(DMA_GetFlagStatus(DMA1_FLAG_TC1==RESET));
@@ -23,7 +27,11 @@ void Oscilloscope_Relod()
 	DMA_SetCurrDataCounter(DMA1_Channel1,512);
 	Frequency=Get_Freq();
 }
-
+/**
+  * @brief  解析采样点最大值
+  * @param  无
+  * @retval 电压最大值
+  */
 uint16_t Get_Max()
 {
 	uint16_t max=0;
@@ -32,7 +40,11 @@ uint16_t Get_Max()
 			max=Dma_buffer[i];
 	return max;
 }
-
+/**
+  * @brief  取多个上升沿的时间平均值作为周期
+  * @param  无
+  * @retval 无
+  */
 void Get_Period()
 {
 	uint8_t j=0;
@@ -55,7 +67,11 @@ void Get_Period()
 	Index=index[0];
 	j=0;
 }
-
+/**
+  * @brief  求频率
+  * @param  无
+  * @retval 频率
+  */
 float Get_Freq()
 {
 	float Freq;
@@ -63,12 +79,20 @@ float Get_Freq()
 	Freq=(float)(1000.0/Period)*1000;
 	return Freq;
 }
-
+/**
+  * @brief  计算采样点显示行号
+  * @param  缓冲区采样值
+  * @retval 行号
+  */
 uint8_t Oscilloscope_GetRow(uint16_t buf)
 {
 	return (uint8_t)((float)buf/4096*3.3/5*64);
 }
-
+/**
+  * @brief  将图像填入OLED缓冲区，刷新显示
+  * @param  无
+  * @retval 无
+  */
 void Oscilloscope_Draw()
 {
 	uint16_t f;

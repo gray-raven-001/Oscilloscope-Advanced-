@@ -145,8 +145,11 @@ void OLED_ShowNum(uint8_t row,uint8_t line,uint16_t num,uint8_t length)
 	for(uint8_t i=0;i<length;i++)
 		OLED_ShowChar(row,line+i,(num/Pow(10,length-i-1))%10+'0');
 }
-
-//坐标排序，小的在前
+/**
+  * @brief  坐标排序，小的在前
+  * @param  x1，x2
+  * @retval 无
+  */
 void get_values(uint8_t *a,uint8_t *b)
 {
 	uint8_t temp;
@@ -157,7 +160,11 @@ void get_values(uint8_t *a,uint8_t *b)
 		*a=temp;
 	}
 }
-
+/**
+  * @brief  取坐标差绝对值
+  * @param  value
+  * @retval |value|
+  */
 void abs_value(int16_t *value)
 {
 	if(*value<0)
@@ -165,7 +172,11 @@ void abs_value(int16_t *value)
 		*value=-*value;
 	}
 }
-
+/**
+  * @brief  （已弃用）绘制直线
+  * @param  x1,y1,x2,y2
+  * @retval 无
+  */
 void OLED_DrawStraightLine(uint8_t x1,uint8_t y1,uint8_t x2,uint8_t y2)
 {
 	uint8_t page1,page2,offset1,offset2,i;
@@ -209,15 +220,22 @@ void OLED_DrawStraightLine(uint8_t x1,uint8_t y1,uint8_t x2,uint8_t y2)
 	}
 	
 }
-
-//画单个点
+/**
+  * @brief  画单个点
+  * @param  x,y
+  * @retval 无
+  */
 void OLED_PutPixel(uint8_t x,uint8_t y)
 {
 	uint8_t page=y/8;
 	uint8_t offset=y-page*8;
 	OLED_Buffer[page][x]|=(0x01<<offset);
 }
-
+/**
+  * @brief  画线（直线或斜线）
+  * @param  x1,y1,x2,y2
+  * @retval 无
+  */
 void OLED_DrawLine(uint8_t x1,uint8_t y1,uint8_t x2,uint8_t y2)
 {
 	uint8_t temp,range,flag,i=0;

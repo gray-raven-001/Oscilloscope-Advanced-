@@ -52,7 +52,11 @@ void AD_Init()
 	
 	ADC_SoftwareStartConvCmd(ADC1,ENABLE);
 }
-
+/**
+  * @brief  拷贝缓冲区
+  * @param  DMA缓冲区，显示缓冲区
+  * @retval 无
+  */
 void memcp(uint16_t Dma[],uint16_t Display[],uint16_t size)
 {
 	uint16_t i;
